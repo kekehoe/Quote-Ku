@@ -3,68 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quote Ku - Campur Aduk </title>
+<title>Quote Ku</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#FFF7ED;color:#222}
-header{text-align:center;padding:35px 20px 10px}
-header h1{margin:0;font-size:32px} header p{color:#777}
-.main-quote{background:#fff;border-radius:20px;padding:28px;margin:20px;box-shadow:0 5px 20px rgba(0,0,0,.08);text-align:center;min-height:160px}
-.main-quote p{font-size:22px;line-height:1.5;font-weight:bold}
-.main-quote span{color:#EA580C;font-size:13px;letter-spacing:1px}
-.btns{display:flex;justify-content:center;gap:10px;padding:0 20px}
+body{margin:0;font-family:Arial,sans-serif;background:#FFF7ED}
+header{text-align:center;padding:30px 20px}
+.main{background:#fff;border-radius:20px;padding:25px;margin:20px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+.main p{font-size:22px;font-weight:bold}
 button{border:0;padding:12px 20px;border-radius:999px;font-weight:bold;cursor:pointer}
 .btn-next{background:#111;color:#fff} .btn-wa{background:#25D366;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px}
-.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 3px 12px rgba(0,0,0,.06);font-size:15px;line-height:1.5}
-.card b{display:block;margin-top:10px;color:#EA580C;font-size:12px}
-footer{text-align:center;padding:20px;color:#999;font-size:13px}
-@media(max-width:600px){.grid{grid-template-columns:1fr} .main-quote p{font-size:20px}}
+.card{background:#fff;border-radius:16px;padding:16px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-<h1>✨ Quote Neng ✨</h1>
-<p>Campur aduk . bikin semangat, bikin senyum.</p>
-</header>
-<div class="main-quote">
-<p id="quoteText">loading...</p>
-<span id="quoteCat">MOTIVASI</span>
-</div>
-<div class="btns">
-<button class="btn-next" onclick="nextQuote()">Quote Lainnya ➡️</button>
-<button class="btn-wa" onclick="shareWA()">Share ke WA 💬</button>
-</div>
+<header><h1>✨ Quote Ku ✨</h1><p>Campur aduk rasa. Bikin semangat, bikin senyum.</p></header>
+<div class="main"><p id="quoteText">Jangan menyerah. Pelan-pelan aja, yang penting jalan terus.</p><span id="quoteCat">MOTIVASI</span></div>
+<div style="text-align:center"><button class="btn-next" onclick="nextQuote()">Quote Lainnya</button> <button class="btn-wa" onclick="shareWA()">Share ke WA</button></div>
 <div class="grid" id="grid"></div>
-<footer>Dibuat dengan ❤️ oleh Neng • Quote-Neng</footer>
+<p style="text-align:center;color:#999;font-size:13px">Dibuat dengan ❤️ - Quote Ku</p>
 <script>
-const quotes=[
-{t:"Jangan menyerah. Pelan-pelan aja, nanti juga sampai.",c:"MOTIVASI"},
-{t:"Rezeki itu sudah diatur. Tugas kita cuma usaha dan doa.",c:"ISLAMI RINGAN"},
-{t:"Capek itu wajar. Istirahat boleh, berhenti jangan.",c:"MOTIVASI"},
-{t:"Hari ini mungkin berat, tapi besok bisa jadi lebih ringan. Sabar ya.",c:"ISLAMI RINGAN"},
-{t:"Jangan bandingin hidupmu dengan story orang lain.",c:"HIDUP"},
-{t:"Ketawa dulu, masalahnya pikirin nanti.",c:"LUCU"},
-{t:"Rindu itu berat. Yang lebih berat, rindu tapi gak bisa chat duluan.",c:"GALAU"},
-{t:"Allah tidak akan memberi ujian di luar kemampuan hamba-Nya.",c:"ISLAMI RINGAN"},
-{t:"Mulai aja dulu. Gak harus sempurna, yang penting mulai.",c:"MOTIVASI"},
-{t:"Uang bisa dicari, tapi waktu sama orang yang kita sayang gak bisa diulang.",c:"HIDUP"},
-{t:"Dulu pengen kurus, sekarang pengennya cuma makan enak tanpa mikir timbangan.",c:"LUCU"},
-{t:"Kalau lelah, ingat: kamu sudah sejauh ini, sayang kalau berhenti sekarang.",c:"MOTIVASI"},
-{t:"Bersyukur itu bikin hati tenang.",c:"ISLAMI RINGAN"},
-{t:"Jangan terlalu mikirin omongan orang. Mereka gak bayarin cicilanmu.",c:"LUCU"},
-{t:"Cinta yang tulus itu gak banyak nuntut, tapi banyak mendoakan.",c:"GALAU"},
-{t:"Senyum itu sedekah paling murah, tapi efeknya mahal.",c:"ISLAMI RINGAN"},
-{t:"Gagal itu bukan akhir. Akhir itu kalau kamu berhenti mencoba.",c:"MOTIVASI"},
-{t:"Kadang kita harus hilang dulu, biar tau siapa yang beneran nyariin.",c:"GALAU"},
-{t:"Hidup itu kayak kopi. Pahitnya kerasa, tapi bikin nagih.",c:"HIDUP"},
-{t:"Jangan lupa bahagia hari ini. Besok urusan besok.",c:"MOTIVASI"},
+var quotes=[
+["Jangan menyerah. Pelan-pelan aja, yang penting jalan terus.","MOTIVASI"],
+["Rezeki itu sudah diatur. Tugas kita cuma usaha dan doa.","ISLAMI RINGAN"],
+["Capek itu wajar. Istirahat boleh, berhenti jangan.","MOTIVASI"],
+["Hari ini mungkin berat, tapi besok bisa jadi lebih ringan. Sabar ya.","ISLAMI RINGAN"],
+["Jangan bandingin hidupmu dengan story orang lain.","HIDUP"],
+["Ketawa dulu, masalahnya pikirin nanti.","LUCU"],
+["Rindu itu berat. Yang lebih berat, rindu tapi gak bisa chat duluan.","GALAU"],
+["Allah tidak akan memberi ujian di luar kemampuan hamba-Nya.","ISLAMI RINGAN"],
+["Mulai aja dulu. Gak harus sempurna, yang penting mulai.","MOTIVASI"],
+["Uang bisa dicari, tapi waktu sama orang yang kita sayang gak bisa diulang.","HIDUP"],
+["Dulu pengen kurus, sekarang pengennya cuma makan enak tanpa mikir timbangan.","LUCU"],
+["Kalau lelah, ingat: kamu sudah sejauh ini, sayang kalau berhenti sekarang.","MOTIVASI"],
+["Bersyukur itu bikin hati tenang.","ISLAMI RINGAN"],
+["Jangan terlalu mikirin omongan orang. Mereka gak bayarin cicilanmu.","LUCU"],
+["Cinta yang tulus itu gak banyak nuntut, tapi banyak mendoakan.","GALAU"],
+["Senyum itu sedekah paling murah, tapi efeknya mahal.","ISLAMI RINGAN"],
+["Gagal itu bukan akhir. Akhir itu kalau kamu berhenti mencoba.","MOTIVASI"],
+["Kadang kita harus hilang dulu, biar tau siapa yang beneran nyariin.","GALAU"],
+["Hidup itu kayak kopi. Pahitnya kerasa, tapi bikin nagih.","HIDUP"],
+["Jangan lupa bahagia hari ini. Besok urusan besok.","MOTIVASI"]
 ];
-let idx=0;
-function show(i){document.getElementById('quoteText').innerText='"'+quotes[i].t+'"';document.getElementById('quoteCat').innerText=quotes[i].c;}
+var idx=0;
+function show(i){document.getElementById('quoteText').innerText=quotes[i][0];document.getElementById('quoteCat').innerText=quotes[i][1];}
 function nextQuote(){idx=(idx+1)%quotes.length;show(idx);}
-function shareWA(){let txt=quotes[idx].t+" - Quote Neng";window.open("https://wa.me/?text="+encodeURIComponent(txt));}
-show(0);
-document.getElementById('grid').innerHTML=quotes.map(q=><div class="card">"${q.t}"<b>${q.c}</b></div>).join('');
+function shareWA(){window.open("https://wa.me/?text="+encodeURIComponent(quotes[idx][0]));}
+var html="";
+for(var i=0;i<quotes.length;i++){html=html+"<div class='card'>"+quotes[i][0]+"<br><b>"+quotes[i][1]+"</b></div>";}
+document.getElementById('grid').innerHTML=html;
 </script>
 </body>
 </html>
